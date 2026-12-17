@@ -1,6 +1,6 @@
-package main.java.batcaveSensor.models.sources;
+package batcaveSensor.models.sources;
 
-import main.java.batcaveSensor.models.dtos.Measurement;
+import batcaveSensor.models.dtos.Measurement;
 import java.util.List;
 
 public interface MeasurementParser

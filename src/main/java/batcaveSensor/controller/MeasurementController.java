@@ -1,12 +1,10 @@
-package main.java.batcaveSensor.controller;
+package batcaveSensor.controller;
 
-import main.java.batcaveSensor.models.adapters.MeasurementSource;
-import main.java.batcaveSensor.models.dtos.Measurement;
-import main.java.batcaveSensor.models.dtos.MeasurementStatistics;
-import main.java.batcaveSensor.models.repositorys.MeasurementRepository;
-import main.java.batcaveSensor.models.services.ImportService;
-import main.java.batcaveSensor.models.services.MeasurementService;
-import main.java.batcaveSensor.view.ConsoleView;
+import batcaveSensor.models.adapters.MeasurementSource;
+import batcaveSensor.models.dtos.*;
+import batcaveSensor.models.repositorys.MeasurementRepository;
+import batcaveSensor.models.services.*;
+import batcaveSensor.view.ConsoleView;
 
 import java.io.IOException;
 import java.util.List;

@@ -1,28 +1,18 @@
-package main.java.batcaveSensor;
+package batcaveSensor;
 
-import main.java.batcaveSensor.controller.MeasurementController;
-import 
-import main.java.batcaveSensor.models.adapters.CsvMeasurementAdapter;
-import main.java.batcaveSensor.models.adapters.JsonMeasurementAdapter;
-import main.java.batcaveSensor.models.adapters.ProprietaryMeasurementAdapter;
-import main.java.batcaveSensor.models.adapters.MeasurementSource;
+import batcaveSensor.controller.*;
 
-import main.java.batcaveSensor.models.repositorys.*;
+import batcaveSensor.models.adapters.*;
 
-import main.java.batcaveSensor.models.services.ErrorLogger;
-import main.java.batcaveSensor.models.services.FileErrorLogger;
-import main.java.batcaveSensor.models.services.ImportService;
-import main.java.batcaveSensor.models.services.MeasurementService;
+import batcaveSensor.models.repositorys.*;
 
-import main.java.batcaveSensor.models.sources.CsvDataSource;
-import main.java.batcaveSensor.models.sources.JsonDataSource;
-import main.java.batcaveSensor.models.sources.ProprietaryDataSource;
+import batcaveSensor.models.services.*;
 
-import main.java.batcaveSensor.models.sources.CsvMeasurementParser;
-import main.java.batcaveSensor.models.sources.JsonMeasurementParser;
-import main.java.batcaveSensor.models.sources.ProprietaryMeasurementParser;
+import batcaveSensor.models.sources.*;
 
-import main.java.batcaveSensor.view.ConsoleView;
+import batcaveSensor.models.sources.*;
+
+import batcaveSensor.view.ConsoleView;
 
 import java.util.Scanner;
 
@@ -36,21 +26,21 @@ public class Main
         // CSV
         MeasurementSource csvSource =
                 new CsvMeasurementAdapter(
-                        new CsvDataSource("data/sensors.csv"),
+                        new CsvDataSource(Constants.CSVPATH),
                         new CsvMeasurementParser(logger)
                 );
 
         // JSON
         MeasurementSource jsonSource =
                 new JsonMeasurementAdapter(
-                        new JsonDataSource("data/sensors.json"),
+                        new JsonDataSource(Constants.JSONPATH),
                         new JsonMeasurementParser(logger)
                 );
 
         // Proprietary
         MeasurementSource proprietarySource =
                 new ProprietaryMeasurementAdapter(
-                        new ProprietaryDataSource("data/sensors.txt"),
+                        new ProprietaryDataSource(Constants.PROPRIATERYPATH),
                         new ProprietaryMeasurementParser(logger)
                 );
 

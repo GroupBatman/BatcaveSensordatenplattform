@@ -1,7 +1,7 @@
-package main.java.batcaveSensor.view;
+package batcaveSensor.view;
 
-import main.java.batcaveSensor.models.dtos.Measurement;
-import main.java.batcaveSensor.models.dtos.MeasurementStatistics;
+import batcaveSensor.models.dtos.Measurement;
+import batcaveSensor.models.dtos.MeasurementStatistics;
 
 import java.util.List;
 import java.util.Locale;

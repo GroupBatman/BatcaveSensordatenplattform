@@ -1,4 +1,4 @@
-package main.java.batcaveSensor.models.services;
+package batcaveSensor.models.services;
 
 public interface ErrorLogger
 {

@@ -1,4 +1,4 @@
-package main.java.batcaveSensor.models.dtos;
+package batcaveSensor.models.dtos;
 
 import java.time.LocalDateTime;
 

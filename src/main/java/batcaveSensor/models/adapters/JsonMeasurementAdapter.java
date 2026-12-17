@@ -1,8 +1,8 @@
-package main.java.batcaveSensor.models.adapters;
+package  batcaveSensor.models.adapters;
 
-import main.java.batcaveSensor.models.dtos.Measurement;
-import main.java.batcaveSensor.models.sources.DataSource;
-import main.java.batcaveSensor.models.sources.MeasurementParser;
+import  batcaveSensor.models.dtos.Measurement;
+import  batcaveSensor.models.sources.DataSource;
+import  batcaveSensor.models.sources.MeasurementParser;
 
 import java.io.IOException;
 import java.util.List;

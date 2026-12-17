@@ -1,4 +1,4 @@
-package main.java.batcaveSensor.models.sources;
+package batcaveSensor.models.sources;
 
 import java.io.IOException;
 import java.nio.file.Files;

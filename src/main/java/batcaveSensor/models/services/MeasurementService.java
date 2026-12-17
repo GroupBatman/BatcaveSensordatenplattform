@@ -1,7 +1,7 @@
-package main.java.batcaveSensor.models.services;
+package batcaveSensor.models.services;
 
-import main.java.batcaveSensor.models.dtos.Measurement;
-import main.java.batcaveSensor.models.dtos.MeasurementStatistics;
+import batcaveSensor.models.dtos.Measurement;
+import batcaveSensor.models.dtos.MeasurementStatistics;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

@@ -1,7 +1,7 @@
-package main.java.batcaveSensor.models.sources;
+package batcaveSensor.models.sources;
 
-import main.java.batcaveSensor.models.dtos.Measurement;
-import main.java.batcaveSensor.models.services.ErrorLogger;
+import batcaveSensor.models.dtos.Measurement;
+import batcaveSensor.models.services.ErrorLogger;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
