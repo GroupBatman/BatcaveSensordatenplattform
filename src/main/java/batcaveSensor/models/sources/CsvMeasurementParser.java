@@ -33,7 +33,7 @@ public class CsvMeasurementParser implements MeasurementParser
             return measurements;
         }
 
-        String[] lines = rawData.split("\\R");
+        String[] lines = rawData.split(Constants.LINEDELIMITER);
 
         if (lines.length < 2)
         {
@@ -42,22 +42,22 @@ public class CsvMeasurementParser implements MeasurementParser
         }
 
         // BOM entfernen, falls vorhanden
-        String headerLine = lines[0].replace("\uFEFF", "").trim();
+        String headerLine = lines[0].replace(Constants.BOM, "").trim();
 
         // Trennzeichen automatisch erkennen
         String delimiter;
 
-        if (headerLine.contains("\t"))
+        if (headerLine.contains(Constants.DELIMITER1))
         {
-            delimiter = "\t";
+            delimiter = Constants.DELIMITER1;
         }
-        else if (headerLine.contains(";"))
+        else if (headerLine.contains(Constants.DELIMITER2))
         {
-            delimiter = ";";
+            delimiter = Constants.DELIMITER2;
         }
-        else if (headerLine.contains(","))
+        else if (headerLine.contains(Constants.DELIMITER3))
         {
-            delimiter = ",";
+            delimiter = Constants.DELIMITER3;
         }
         else
         {
@@ -79,10 +79,10 @@ public class CsvMeasurementParser implements MeasurementParser
             );
         }
 
-        int sensorIndex = columns.getOrDefault("sensor", -1);
-        int timestampIndex = columns.getOrDefault("timestamp", -1);
-        int temperatureIndex = columns.getOrDefault("temp_c", -1);
-        int humidityIndex = columns.getOrDefault("humidity_pct", -1);
+        int sensorIndex = columns.getOrDefault(Constants.SENSORCOL, -1);
+        int timestampIndex = columns.getOrDefault(Constants.TIMESTAMPCAOL, -1);
+        int temperatureIndex = columns.getOrDefault(Constants.TEMPCOL, -1);
+        int humidityIndex = columns.getOrDefault(Constants.HUMIDITYCOL, -1);
 
         if (sensorIndex < 0 ||
                 timestampIndex < 0 ||
