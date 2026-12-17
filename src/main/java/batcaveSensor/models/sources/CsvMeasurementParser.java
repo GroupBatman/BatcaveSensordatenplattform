@@ -1,7 +1,9 @@
+
 package batcaveSensor.models.sources;
 
 import batcaveSensor.models.dtos.Measurement;
 import batcaveSensor.models.services.ErrorLogger;
+import batcaveSensor.controller.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -39,21 +41,48 @@ public class CsvMeasurementParser implements MeasurementParser
             return measurements;
         }
 
-        String delimiter = lines[0].contains("\t") ? "\t" : ",";
+        // BOM entfernen, falls vorhanden
+        String headerLine = lines[0].replace("\uFEFF", "").trim();
 
-        String[] headers = lines[0].trim().split(Pattern.quote(delimiter), -1);
+        // Trennzeichen automatisch erkennen
+        String delimiter;
+
+        if (headerLine.contains("\t"))
+        {
+            delimiter = "\t";
+        }
+        else if (headerLine.contains(";"))
+        {
+            delimiter = ";";
+        }
+        else if (headerLine.contains(","))
+        {
+            delimiter = ",";
+        }
+        else
+        {
+            logger.logError("CSV", "Unknown delimiter");
+            return measurements;
+        }
+
+        String[] headers = headerLine.split(
+                Pattern.quote(delimiter), -1
+        );
 
         Map<String, Integer> columns = new HashMap<>();
 
         for (int i = 0; i < headers.length; i++)
         {
-            columns.put(headers[i].trim().toLowerCase(Locale.ROOT), i);
+            columns.put(
+                    headers[i].trim().toLowerCase(Locale.ROOT),
+                    i
+            );
         }
 
-        int sensorIndex = getColumn(columns, "sensor");
-        int timestampIndex = getColumn(columns, "timestamp");
-        int temperatureIndex = getColumn(columns, "temp_c");
-        int humidityIndex = getColumn(columns, "humidity_pct");
+        int sensorIndex = columns.getOrDefault("sensor", -1);
+        int timestampIndex = columns.getOrDefault("timestamp", -1);
+        int temperatureIndex = columns.getOrDefault("temp_c", -1);
+        int humidityIndex = columns.getOrDefault("humidity_pct", -1);
 
         if (sensorIndex < 0 ||
                 timestampIndex < 0 ||
@@ -76,12 +105,16 @@ public class CsvMeasurementParser implements MeasurementParser
                 continue;
             }
 
-            String[] parts = lines[i].split(Pattern.quote(delimiter), -1);
+            String[] parts = lines[i].split(
+                    Pattern.quote(delimiter), -1
+            );
 
             if (parts.length <= requiredColumns)
             {
-                logger.logError("CSV - Line " + (i + 1),
-                        "Not enough columns");
+                logger.logError(
+                        "CSV - Line " + (i + 1),
+                        "Not enough columns"
+                );
                 continue;
             }
 
@@ -93,7 +126,9 @@ public class CsvMeasurementParser implements MeasurementParser
             {
                 if (sensorId.isBlank())
                 {
-                    throw new IllegalArgumentException("Missing sensor ID");
+                    throw new IllegalArgumentException(
+                            "Missing sensor ID"
+                    );
                 }
 
                 timestamp = LocalDateTime.parse(
@@ -102,37 +137,37 @@ public class CsvMeasurementParser implements MeasurementParser
             }
             catch (Exception e)
             {
-                logger.logError("CSV - Line " + (i + 1), e.getMessage());
+                logger.logError(
+                        "CSV - Line " + (i + 1),
+                        e.getMessage()
+                );
                 continue;
             }
 
+            // Temperatur verarbeiten
             addMeasurement(
                     measurements,
                     sensorId,
                     timestamp,
                     parts[temperatureIndex],
-                    Measurement.TYPE_TEMPERATURE_C,
+                    Constants.TYPE_TEMPERATURE_C,
                     false,
                     i + 1
             );
 
+            // Luftfeuchtigkeit verarbeiten
             addMeasurement(
                     measurements,
                     sensorId,
                     timestamp,
                     parts[humidityIndex],
-                    Measurement.TYPE_HUMIDITY_PERCENT,
+                    Constants.TYPE_HUMIDITY_PERCENT,
                     true,
                     i + 1
             );
         }
 
         return measurements;
-    }
-
-    private int getColumn(Map<String, Integer> columns, String name)
-    {
-        return columns.getOrDefault(name, -1);
     }
 
     private void addMeasurement(
@@ -150,7 +185,9 @@ public class CsvMeasurementParser implements MeasurementParser
 
             if (!Double.isFinite(value))
             {
-                throw new IllegalArgumentException("Value is not finite");
+                throw new IllegalArgumentException(
+                        "Value is not finite"
+                );
             }
 
             if (humidity && (value < 0 || value > 100))

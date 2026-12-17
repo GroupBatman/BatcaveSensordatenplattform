@@ -10,8 +10,6 @@ import batcaveSensor.models.services.*;
 
 import batcaveSensor.models.sources.*;
 
-import batcaveSensor.models.sources.*;
-
 import batcaveSensor.view.ConsoleView;
 
 import java.util.Scanner;
@@ -21,7 +19,7 @@ public class Main
     public static void main(String[] args)
     {
         ErrorLogger logger =
-                new FileErrorLogger("logs/import-errors.log");
+                new FileErrorLogger(Constants.LOGPATH);
 
         // CSV
         MeasurementSource csvSource =
@@ -51,7 +49,7 @@ public class Main
                 new ImportService();
 
         MeasurementRepository repository =
-                new CsvMeasurementRepository("data/measurements.csv");
+                new CsvMeasurementRepository(Constants.REPOSAVEPATH);
 
         ConsoleView view =
                 new ConsoleView(new Scanner(System.in));

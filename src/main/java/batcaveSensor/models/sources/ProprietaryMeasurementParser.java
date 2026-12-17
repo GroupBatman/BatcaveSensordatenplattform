@@ -5,7 +5,7 @@ package batcaveSensor.models.sources;
 
 
 
-
+import batcaveSensor.controller.*;
 import batcaveSensor.models.dtos.Measurement;
 import batcaveSensor.models.services.ErrorLogger;
 
@@ -99,7 +99,7 @@ public class ProprietaryMeasurementParser implements MeasurementParser
                             sensorId,
                             timestamp,
                             rawValue,
-                            Measurement.TYPE_TEMPERATURE_C,
+                            Constants.TYPE_TEMPERATURE_C,
                             false,
                             i + 1
                     );
@@ -111,7 +111,7 @@ public class ProprietaryMeasurementParser implements MeasurementParser
                             sensorId,
                             timestamp,
                             rawValue,
-                            Measurement.TYPE_HUMIDITY_PERCENT,
+                            Constants.TYPE_HUMIDITY_PERCENT,
                             true,
                             i + 1
                     );

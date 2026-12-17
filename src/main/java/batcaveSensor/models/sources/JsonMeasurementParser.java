@@ -7,6 +7,7 @@ import batcaveSensor.models.dtos.Measurement;
 import batcaveSensor.models.repositorys.MeasurementRepository;
 import batcaveSensor.models.services.ErrorLogger;
 import batcaveSensor.models.sources.MeasurementParser;
+import batcaveSensor.controller.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -136,7 +137,7 @@ public class JsonMeasurementParser implements MeasurementParser
             measurements.add(new Measurement(
                     timestamp,
                     deviceId,
-                    Measurement.TYPE_TEMPERATURE_C,
+                    Constants.TYPE_TEMPERATURE_C,
                     celsius
             ));
         }
@@ -181,7 +182,7 @@ public class JsonMeasurementParser implements MeasurementParser
             measurements.add(new Measurement(
                     timestamp,
                     deviceId,
-                    Measurement.TYPE_HUMIDITY_PERCENT,
+                    Constants.TYPE_HUMIDITY_PERCENT,
                     percentage
             ));
         }

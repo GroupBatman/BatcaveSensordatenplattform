@@ -4,8 +4,7 @@ import java.time.LocalDateTime;
 
 public class Measurement
 {
-    public static final String TYPE_TEMPERATURE_C = "TEMPERATURE_C";
-    public static final String TYPE_HUMIDITY_PERCENT = "HUMIDITY_PERCENT";
+    
 
     private final LocalDateTime timestamp;
     private final String sensorId;
