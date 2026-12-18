@@ -1,0 +1,18 @@
+[
+  {
+    "deviceId": "NEW-7",
+    "time": "2026-11-17T10:00:00",
+    "measurements": {
+      "temperatureKelvin": 294.65,
+      "humidityFraction": 0.5
+    }
+  },
+  {
+    "deviceId": "NEW-7",
+    "time": "2026-11-17T10:05:00",
+    "measurements": {
+      "temperatureKelvin": 295.15,
+      "humidityFraction": 0.52
+    }
+  }
+]
